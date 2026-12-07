@@ -113,6 +113,9 @@ class ContentFragment : Fragment() {
         val courseKey = Cursos.destinos[findNavController().currentDestination?.id]
         binding.contentActions.removeAllViews()
         if (courseKey == null) {
+            addAction(getString(R.string.gibi_abrir)) {
+                findNavController().navigate(R.id.nav_gibi)
+            }
             val total = Cursos.destinos.size
             val completed = Cursos.destinos.values.count { Cursos.concluido(requireContext(), it) }
             val heading = TextView(requireContext()).apply {
