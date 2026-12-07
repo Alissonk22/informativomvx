@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
 
         appBarConfiguration = AppBarConfiguration(
-            Cursos.destinos.keys + setOf(R.id.nav_inicio, R.id.nav_relatos),
+            Cursos.destinos.keys + setOf(R.id.nav_inicio, R.id.nav_relatos, R.id.nav_gibi),
             drawerLayout
         )
 
@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
         val fab = binding.appBarMain.fab
         navController.addOnDestinationChangedListener { _, destination, _ ->
             navView.setCheckedItem(destination.id)
-            fab.isVisible = destination.id != R.id.nav_relatos
+            fab.isVisible = destination.id != R.id.nav_relatos && destination.id != R.id.nav_gibi
         }
         fab.setOnClickListener {
             val courseKey = Cursos.destinos[navController.currentDestination?.id]
